@@ -1,0 +1,168 @@
+/* PRISM Kit 1.14.0, with the generic page template from @prism/ui 1.3.1. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: var(--bg-root);
+  font: var(--fs-base)/1.5 var(--font-sans);
+  color: var(--text-1);
+}
+main {
+  width: min(100%, 820px);
+  box-sizing: border-box;
+  padding: var(--prism-space-4xl) var(--prism-space-xl);
+}
+a { color: inherit; text-decoration: none }
+svg {
+  width: var(--fs-lg);
+  height: var(--fs-lg);
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+:focus-visible, .prism-ui button:focus-visible {
+  outline: var(--prism-focus-width) solid var(--text-1);
+  outline-offset: var(--prism-space-xs);
+}
+.prism-template-page { padding: 0; text-align: center }
+.prism-template-page-header { justify-content: center; border: 0; padding: 0; margin-bottom: var(--prism-space-4xl) }
+.prism-template-page h1 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--prism-space-lg);
+  letter-spacing: .28em;
+  font-weight: 800;
+  font-size: var(--fs-4xl);
+  line-height: 1.3;
+}
+h1 span { color: var(--red); font-size: var(--fs-2xl); font-weight: 300; letter-spacing: var(--ls-brand) }
+.prism-template-page-header p {
+  color: var(--text-2);
+  font-size: var(--fs-lg);
+  letter-spacing: normal;
+  margin-top: var(--prism-space-lg);
+  text-transform: none;
+}
+#center .prism-page-content {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--prism-space-2xl);
+}
+.card, #detail .prism-template-page {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--t-default), background var(--t-default);
+}
+.card:is(:hover,:focus-visible) { border-color: var(--border-hover); background: var(--bg-card-hover) }
+.art {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 126px;
+  border-bottom: 1px solid var(--border-zinc);
+  background: radial-gradient(ellipse at 50% 75%, var(--red-10), transparent 70%), var(--bg-primary);
+}
+.art::before, .art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+.art::before {
+  inset: 0;
+  background-image: linear-gradient(var(--border-zinc) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border-zinc) 1px, transparent 1px);
+  background-size: var(--prism-space-3xl) var(--prism-space-3xl);
+  background-position: center;
+  mask-image: radial-gradient(ellipse, var(--bg-root), transparent 85%);
+}
+.art::after {
+  width: 104px;
+  aspect-ratio: 1;
+  top: 66%;
+  transform: translateY(-50%) scaleY(.36) rotate(45deg);
+  background: var(--red-10);
+  border: 2px solid var(--red-30);
+  box-shadow: 12px 12px 0 var(--bg-card), 13px 13px 0 var(--border);
+  border-radius: var(--r-lg);
+}
+.art img { object-fit: contain; transform: translateY(-14%); transition: transform var(--t-default) }
+.card:is(:hover,:focus-visible) img { transform: translateY(-20%) }
+.info { display: flex; flex-direction: column; align-items: center; flex: 1; padding: var(--prism-space-2xl) var(--prism-space-xl) }
+.info h2 { font-size: var(--fs-3xl); margin: 0; font-weight: 700; line-height: 1.25 }
+.info p { color: var(--text-2); margin: var(--prism-space-sm) 0 var(--prism-space-2xl); text-wrap: balance }
+.action, .back, .prism-ui .primary {
+  display: flex;
+  gap: var(--prism-space-md);
+  align-items: center;
+  font-weight: 600;
+}
+.action { margin-top: auto }
+.action svg { color: var(--red); transition: transform var(--t-default) }
+.card:is(:hover,:focus-visible) svg { transform: translateX(var(--prism-space-xs)) }
+#detail { max-width: calc(var(--prism-settings-content-width) + 2 * var(--prism-space-xl)) }
+.back { color: var(--text-2); width: fit-content; margin-bottom: var(--prism-space-xl) }
+.back:hover { color: var(--text-1) }
+#detail .art { min-height: 176px }
+#detail .art::after { width: 154px }
+#detail header { margin: var(--prism-space-3xl) var(--prism-space-xl) }
+#detail h1 { font-size: var(--fs-2xl); letter-spacing: var(--ls-wider) }
+#detail h1 span { font-size: var(--fs-lg) }
+#detail header p { font-size: var(--fs-base); font-variant-numeric: tabular-nums }
+#detail .prism-page-content {
+  gap: var(--prism-space-lg);
+  padding: 0 var(--prism-space-3xl) var(--prism-space-3xl);
+  grid-template-columns: minmax(0, 1fr);
+}
+.prism-ui .primary {
+  justify-content: center;
+  min-height: var(--prism-space-5xl);
+  background: var(--red);
+  color: var(--prism-on-accent);
+  font-size: var(--fs-lg);
+  border-radius: var(--r-md);
+  transition: background var(--t-default);
+  cursor: pointer;
+}
+.prism-ui .primary:hover { background: var(--red-hover) }
+small { font-size: var(--fs-xs); color: var(--text-2) }
+#install-help {
+  margin-top: var(--prism-space-md);
+  padding-top: var(--prism-space-2xl);
+  border-top: 1px solid var(--border);
+  text-align: left;
+  color: var(--text-2);
+}
+#install-help h2 { margin: 0; color: var(--text-1); font-size: var(--fs-lg) }
+#install-help small { display: block; margin-top: var(--prism-space-md) }
+ol { margin: var(--prism-space-xl) 0 0; padding-left: var(--prism-space-2xl) }
+li + li { margin-top: var(--prism-space-2xl) }
+li::marker, strong { color: var(--text-1); font-weight: 600; overflow-wrap: anywhere }
+li a { display: block; margin: var(--prism-space-lg) 0 0 calc(-1 * var(--prism-space-2xl)); cursor: zoom-in }
+li img { display: block; width: 100%; height: auto; border-radius: var(--r-sm) }
+@media (max-width: 680px) {
+  #center { max-width: 440px }
+  #center .prism-page-content { grid-template-columns: minmax(0, 1fr) }
+  #center h1 { flex-direction: column; align-items: center; font-size: var(--fs-2xl); letter-spacing: var(--ls-wider) }
+  #center h1 span { font-size: var(--fs-lg); margin-bottom: var(--prism-space-xs) }
+  #center header p { font-size: var(--fs-base); text-wrap: balance }
+  .card .art { min-height: 120px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .art img, .action svg, .prism-ui .primary { transition: none }
+  .card:is(:hover,:focus-visible) img { transform: translateY(-14%) }
+  .card:is(:hover,:focus-visible) svg { transform: none }
+}
